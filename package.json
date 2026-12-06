@@ -1,0 +1,13 @@
+{
+  "name": "pulsechat",
+  "version": "1.0.0",
+  "description": "Teams-style real-time chat: hand-written WebSocket server, Redis pub/sub scale-out, ordered delivery, receipts, offline sync",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "loadtest": "node scripts/loadtest.js"
+  }
+}
