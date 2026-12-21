@@ -1,5 +1,7 @@
 # 💬 PulseChat: Teams-style real-time chat that scales out
 
+![ci](https://github.com/Padu28/pulsechat/actions/workflows/ci.yml/badge.svg)
+
 PulseChat is a real-time team chat with channels, direct messages, presence, typing indicators, read receipts and offline sync.
 It is built to run on **many nodes behind a load balancer**, with Redis pub/sub fanning messages out between nodes.
 The WebSocket server (RFC 6455) and the Redis client (RESP protocol) are both **written from scratch**, so you can explain every byte on the wire.
@@ -37,7 +39,8 @@ Reproduce with `npm run loadtest` (see below).
 ## 🚀 Run it
 
 ```bash
-cd 2-PulseChat
+git clone https://github.com/Padu28/pulsechat.git
+cd pulsechat
 npm start                       # http://localhost:3000, single node, in-memory
 npm test                        # 10 tests (the multi-node test runs if redis-server is installed)
 ```
