@@ -4,7 +4,7 @@
 
 PulseChat is a real-time team chat with channels, direct messages, presence, typing indicators, read receipts and offline sync.
 It is built to run on **many nodes behind a load balancer**, with Redis pub/sub fanning messages out between nodes.
-The WebSocket server (RFC 6455) and the Redis client (RESP protocol) are both **written from scratch**, so you can explain every byte on the wire.
+The WebSocket server (RFC 6455) and the Redis client (RESP protocol) are both **written from scratch**.
 
 > **Zero dependencies.** You only need Node.js 22 or newer. Redis is optional and only needed for multi-node mode.
 
@@ -86,18 +86,13 @@ flowchart LR
 | `read {ch, seq}` · `typing {ch}` | `history {msgs, reads}` · `read` · `typing` |
 | `create {name}` · `dm {with}` · `ping` | `presence` · `channel` · `pong` · `error` |
 
-### Design decisions (interview talking points)
+### Design decisions
 - **Why per-channel sequence numbers instead of timestamps?** Clocks on different nodes drift. A single atomic counter gives a total order and makes gaps detectable.
 - **Why not exactly-once over the network?** It isn't possible in general. At-least-once delivery plus an idempotency key gives the same result.
 - **Why one Redis topic?** It keeps things simple at this scale. At Teams scale you would partition: one topic per channel (or per channel shard), and each node subscribes only to the channels its users have open.
 - **Store:** Redis lists capped at 1,000 messages. In production, messages would go to a durable store such as Cosmos DB or Cassandra, partitioned by `channel_id` and clustered by `seq`, with Redis as a hot cache.
 - **Presence at scale:** connection counts per user plus a heartbeat TTL so that crashed nodes don't leave ghost users.
 - **On Azure:** App Service or AKS for the nodes, Azure Cache for Redis, and Azure Web PubSub as a managed alternative to self-hosted WebSockets.
-
-## 📄 Resume bullets
-- Built a Teams-style chat backend in Node.js with a **hand-written RFC 6455 WebSocket server** and **RESP Redis client**, scaling horizontally via Redis pub/sub.
-- Guaranteed **per-channel total ordering, idempotent retries and gap-free offline sync** using atomic sequence numbers, client message IDs and replay from the last seen sequence.
-- Load-tested **200 concurrent users across 2 nodes: 199k deliveries at 100% success, p99 fan-out latency of 7 ms**. Added token-bucket rate limiting, heartbeats and backpressure handling.
 
 ## 🗂 Structure
 ```
